@@ -1,5 +1,3 @@
-#streamsx.jdbc Release Process
-
 The JDBC toolkit follows a on-demand release process.  A release is published upon request.
 
 To submit a request, please open an issue with the following information:
