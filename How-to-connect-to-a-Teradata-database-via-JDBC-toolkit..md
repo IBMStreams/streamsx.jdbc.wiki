@@ -1,4 +1,3 @@
-# How to connect to a Teradata database via JDBC toolkit.
 
 The following SPL sample demonstrates how to connect to a Teradata database and select data from a table using
 **JDBCRun** operator.
