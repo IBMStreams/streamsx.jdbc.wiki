@@ -26,7 +26,7 @@ To connect to database, the following parameters need to be specified:
    
 In the SPL sample:
 
-The "**select**" operator demonstrates how to run SQL statement from stream attribute via statementAttr parameter
+The "**select**" operator demonstrates how to run an SQL statement from stream attribute via statementAttr parameter.
 
 In this sample the **JDBCRun** operator connect to the database and read all table names from database and write them into a text file  data/output.txt
 
