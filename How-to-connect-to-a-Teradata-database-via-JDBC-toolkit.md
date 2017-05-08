@@ -14,9 +14,7 @@ To connect to database, the following parameters need to be specified:
 
  download the jdbc driver files from: http://downloads.teradata.com/download/connectivity/jdbc-driver
 
- and store them in opt folder, write the path and the jar file names comma separated in one
-
- string e.g. ("opt/terajdbc4.jar, opt/tdgssconfig.jar" )
+ and store them in opt folder, write the path and the jar file names comma separated in one string e.g. ("opt/terajdbc4.jar, opt/tdgssconfig.jar" )
 
  **jdbcClassName**: the class name for teradata jdbc driver (com.teradata.jdbc.TeraDriver)
 
