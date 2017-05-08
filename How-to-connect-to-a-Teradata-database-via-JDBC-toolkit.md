@@ -10,9 +10,9 @@ https://github.com/IBMStreams/streamsx.jdbc
    
 To connect to database, the following parameters need to be specified:
 
- **jdbcDriverLib**: the jdbc driver libraries (download the jdbc driver files from 
+ **jdbcDriverLib**: the jdbc driver libraries.
 
- http://downloads.teradata.com/download/connectivity/jdbc-driver
+ download the jdbc driver files from: http://downloads.teradata.com/download/connectivity/jdbc-driver
 
  and store them in opt folder, write the path and the jar file names comma separated in one
 
