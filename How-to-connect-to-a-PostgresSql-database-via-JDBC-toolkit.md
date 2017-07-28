@@ -16,6 +16,8 @@ login as root
      postgres=# ALTER USER "postgres" WITH PASSWORD 'postpass';
      # create a sample table in your database
      streams=# CREATE TABLE streamsTable ( personid int, lastname varchar(255), firstname varchar(255), address      varchar(255), city varchar(255));
+     # insert some rows into table
+     streams=# INSERT INTO streamsTable VALUES (1234, 'myName', 'myFistName', 'Berliner Street', 'Berlin'
 
 ### 3 - Create a SPL project in your Streams server
 
@@ -111,5 +113,28 @@ login as root
 
     }
 	
+
+
+### 4 - Make the SPL application 
+create a Makefile
+
+and run make
+
+     .PHONY: all distributed clean 
+     JDBC_TOOLKIT_INSTALL = $(STREAMS_INSTALL)/toolkits/com.ibm.streamsx.jdbc
+     SPLC_FLAGS ?= -a
+     SPLC = $(STREAMS_INSTALL)/bin/sc
+     SPL_CMD_ARGS ?= -t $(JDBC_TOOLKIT_INSTALL)
+     SPL_MAIN_COMPOSITE = application::JDBCPostgreSQL
+
+    all: distributed
+
+    distributed:
+	rm -rf output
+	JAVA_HOME=$(STREAMS_INSTALL)/java $(SPLC) $(SPLC_FLAGS) -M $(SPL_MAIN_COMPOSITE) $(SPL_CMD_ARGS) --data-directory data
+
+    clean: 
+	$(SPLC) $(SPLC_FLAGS) -C -M $(SPL_MAIN_COMPOSITE)
+	rm -rf output
 
 
