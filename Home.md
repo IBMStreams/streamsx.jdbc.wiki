@@ -2,4 +2,7 @@ Welcome to the streamsx.jdbc wiki!
 
 [How to connect to a Teradata database via JDBC toolkit](https://github.com/IBMStreams/streamsx.jdbc/wiki/How-to-connect-to-a-Teradata-database-via-JDBC-toolkit)
 
+[How to connect to a PostgresSql database via JDBC toolkit](https://github.com/IBMStreams/streamsx.jdbc/wiki/How-to-connect-to-a-PostgresSql-database-via-JDBC-toolkit)
+
+
 .
