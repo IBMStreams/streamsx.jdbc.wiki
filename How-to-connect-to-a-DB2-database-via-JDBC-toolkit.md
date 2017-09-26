@@ -7,7 +7,7 @@ and get the SQL code and SQL message in case of any error.
 
 http://www-01.ibm.com/support/docview.wss?uid=swg21363866
 
-## 2 - Create a test table in your DB2 database 
+## 2 - Create a database and a test table in your DB2 database 
 login as db2inst1 on your DB2 server
 
  create a database for example TESTDB2
