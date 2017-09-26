@@ -18,6 +18,8 @@ login as oracle and start the sqlplus
 
   check the oracle service name. you need this name for jadbUrl parameter in SPL file.
 
+
+
     sqlplus / as sysdba
     SQL> connect system/manager as sysdba 
     SQL> alter session set "_ORACLE_SCRIPT"=true; 
@@ -156,9 +158,10 @@ login as oracle and start the sqlplus
      
      }
 
-4 - Make the SPL application
-create a Makefile
-and run make
+## 4 - Make the SPL application
+
+  create a Makefile
+  and run make
 
     .PHONY: all clean
     #SPLC_FLAGS = -t $(STREAMS_INSTALL)/toolkits/com.ibm.streamsx.jdbc  --data-directory data
@@ -183,21 +186,24 @@ and run make
 ## 5 - Run the SPL application 
 Change the database credentials in SPL file with your database credentials
 and run 
-    $> make
+
+     $> make
 
 Start the application with 
 
-    $> output/bin/standalone
+     $> output/bin/standalone
 
 ## 6 - check the SQL message
 Change the statement in SPL file to
-statement : "SELECT * FROM TEST2" ;
-The table TEST2 does'nt exist in the database
+
+    statement : "SELECT * FROM TEST2" ;
+
+The table TEST2 doesn't exist in the database
     
     $> make
     $> output/bin/standalone
 
-The JDCBRun operator delivers the follwing SQL message.
+The JDCBRun operator delivers the following SQL code and SQL message, because the table TEST2 does not exist.
 
     sqlCode: 942, sqlState: 42000, sqlMessage: ORA-00942: table or view does not exist
     Error : 942, Position : 14, Sql = SELECT * FROM TEST2, OriginalSql = SELECT * FROM TEST2, Error Msg = ORA-00942: table or view does not exist
