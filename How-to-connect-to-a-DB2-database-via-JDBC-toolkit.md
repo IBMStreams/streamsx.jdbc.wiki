@@ -104,7 +104,7 @@ login as db2inst1 on your DB2 server
 		expression<rstring> $jdbcClassName : "com.ibm.db2.jcc.DB2Driver" ;
 		expression<rstring> $jdbcUrl : "jdbc:db2://tank143.fyre.ibm.com:50000/TESTDB2:retrieveMessagesFromServerOnGetMessage=true;" ;
 		expression<rstring> $jdbcUser : "db2inst1" ;
-		expression<rstring> $jdbcPassword : "db2pwd" ;
+		expression<rstring> $jdbcPassword : "db2passwd" ;
      
      	type
      		insertSchema = int32 ID, rstring NAME ;
