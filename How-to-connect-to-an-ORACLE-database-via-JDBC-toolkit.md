@@ -57,6 +57,12 @@ login as oracle and start the sqlplus
 
 ## 3- Create a SPL project in your Streams server
 
+ JDBCOracle/Makefile
+
+ JDBCOracle/opt/ojdbc7.jar
+
+ JDBCOracle/application/JDBCOracle.spl
+
 
      #####################################################################
      # Copyright (C)2014, 2017 International Business Machines Corporation and
