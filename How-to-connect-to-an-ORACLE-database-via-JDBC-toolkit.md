@@ -58,8 +58,13 @@ login as oracle and start the sqlplus
 ## 3- Create a SPL project in your Streams server
 
 
+     #####################################################################
+     # Copyright (C)2014, 2017 International Business Machines Corporation and
+     # others. All Rights Reserved.
+     #####################################################################
+
      // *******************************************************************************
-     // The sample SPL application JDBCRunError demonstrates how to connect to an ORACLE database 
+     // The sample SPL application JDBCOracle demonstrates how to connect to an ORACLE database 
      // and select data from a table using JDBCRun operator.
      // It demonstrates also how to get the SQL message in case of any error.
      //
@@ -94,7 +99,7 @@ login as oracle and start the sqlplus
      /*******************************************************************************
       * JDBCRunErrorPort demonstrates how to Error Port with JDBCRun operator.
       *******************************************************************************/
-     composite JDBCRunErro
+     composite JDBCOracle
      {
      	param
      		expression<rstring> $jdbcDriverLib : "opt/ojdbc7.jar" ;
@@ -163,25 +168,34 @@ login as oracle and start the sqlplus
   create a Makefile
   and run make
 
-    .PHONY: all clean
-    #SPLC_FLAGS = -t $(STREAMS_INSTALL)/toolkits/com.ibm.streamsx.jdbc  --data-directory data
-    SPLC_FLAGS = -t ../streamsx.jdbc/com.ibm.streamsx.jdbc  --data-directory data
-    SPLC = $(STREAMS_INSTALL)/bin/sc
-    SPL_CMD_ARGS ?=
-    SPL_COMP1NAME=JDBCRunErro 
-    SPL_MAIN_COMPOSITE1 = application::$(SPL_COMP1NAME)
-    BUILD_OUTPUT_DIR = output
-
-    all: data clean
-            $(SPLC) $(SPLC_FLAGS) -M  $(SPL_MAIN_COMPOSITE1) --output-dir ./$(BUILD_OUTPUT_DIR)  $(SPL_CMD_ARGS)
-
-    data:
-	   mkdir data
-    clean:
-	   $(SPLC) $(SPLC_FLAGS) -C -M $(SPL_MAIN_COMPOSITE1) --output-dir output
-	   -rm -rf toolkit.xml
-	   -rm -rf data/output.csv
-
+ 
+     #####################################################################
+     # Copyright (C)2014, 2017 International Business Machines Corporation and
+     # others. All Rights Reserved.
+     #####################################################################
+     
+     .PHONY: all clean
+     
+     #SPLC_FLAGS = -t $(STREAMS_INSTALL)/toolkits/com.ibm.streamsx.jdbc  --data-directory data
+     SPLC_FLAGS = -t ../streamsx.jdbc/com.ibm.streamsx.jdbc  --data-directory data
+     
+     SPLC = $(STREAMS_INSTALL)/bin/sc
+     
+     SPL_CMD_ARGS ?=
+     SPL_COMP1NAME=JDBCOracle 
+     SPL_MAIN_COMPOSITE1 = application::$(SPL_COMP1NAME)
+     BUILD_OUTPUT_DIR = output
+     
+     all: data clean
+     	$(SPLC) $(SPLC_FLAGS) -M  $(SPL_MAIN_COMPOSITE1) --output-dir ./$(BUILD_OUTPUT_DIR)  $(SPL_CMD_ARGS)
+     
+     data:
+     	mkdir data
+     clean:
+     	$(SPLC) $(SPLC_FLAGS) -C -M $(SPL_MAIN_COMPOSITE1) --output-dir output
+     	-rm -rf toolkit.xml
+     	-rm -rf data/output.csv
+     
 
 ## 5 - Run the SPL application 
 Change the database credentials in SPL file with your database credentials
