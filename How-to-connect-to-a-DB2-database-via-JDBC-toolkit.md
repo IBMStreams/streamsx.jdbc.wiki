@@ -76,7 +76,9 @@ login as db2inst1 on your DB2 server
      // jdbcUrl         : the database URL. (e.g. "jdbc:db2://<your db2 databsae server>:50000/<your db2 database name>:retrieveMessagesFromServerOnGetMessage=true;" )
      // If you want to get more information in case of any SQL error add the following DB2
      // JDBC parameter to your jdbcUrl:
-     //  retrieveMessagesFromServerOnGetMessage=true;
+     // retrieveMessagesFromServerOnGetMessage=true;
+     // more detail in:
+     // https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.db2.luw.apdv.java.doc/src/tpc/imjcc_tjvjcerr.html
      // dbcUser         :  the database user on whose behalf the connection is being made.
      // jdbcPassword    : the user’s password.
      // sqlStatusAttr   : "error" ;
