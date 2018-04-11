@@ -1,6 +1,8 @@
 # How to connect to a DB2 database on IBM Cloud via JDBC toolkit
 
-This document describes a step by step instruction to connect to a DB2 database on IBM cloud via JDBC toolkit and get the SQL code and SQL message in case of any error.
+This document describes a step by step instruction to connect to a DB2 database on IBM cloud 
+
+via **JDBC** toolkit.
 
 ### 1 - Download the DB2 jdbc driver (db2jcc4.jar) from:
 
