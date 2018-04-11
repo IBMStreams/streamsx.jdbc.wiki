@@ -6,69 +6,80 @@ This document describes a step by step instruction to connect to a DB2 database 
 
 http://www-01.ibm.com/support/docview.wss?uid=swg21363866
 
-### 2 - Create a database and a test table in your DB2 database
+and copy it in **opt** directory in your project workspace:
+
+    JDBCDb2Cloud/opt/db2jcc4.jar
+    JDBCDb2Cloud/Makefile
+    JDBCDb2Cloud/application/JDBCDb2Cloud.spl
 
 
-JDBCDb2Cloud/Makefile
-
-JDBCDb2Cloud/opt/db2jcc4.jar
-
-JDBCDb2Cloud/application/JDBCDb2Cloud.spl
+### 2 - Create a DB2 service on IBM Cloud and create a service credential
 
 Create a db2 service on IBM cloud.
+
 https://console.bluemix.net/catalog/?search=db2
 
-Create a service credential for DB2 service on IBM cloud
+Create a service credential for DB2 service on IBM cloud.
 
-     {
+The following sample shows a DB2 service credentials: 
+
+    {
        "port": 50000,
         "db": "BLUDB",
         "username": "dash15202",
         "ssljdbcurl": "jdbc:db2://dashdb-entry-yp-dal9-08.services.dal.bluemix.net:50001/BLUDB:sslConnection=true;",
         "host": "dashdb-entry-yp-dal9-08.services.dal.bluemix.net",
         "https_url": "https://dashdb-entry-yp-dal9-08.services.dal.bluemix.net:8443",
-        "dsn": "DATABASE=BLUDB;HOSTNAME=dashdb-entry-yp-dal9-08.services.dal.bluemix.net;PORT=50000;PROTOCOL=TCPIP;UID=dash15202;PWD=gvQ0O8_u_CcQ;",
+        "dsn": "DATABASE=BLUDB;HOSTNAME=dashdb-entry-yp-dal9-08.services.dal.bluemix.net;PORT=50000;PROTOCOL=TCPIP;UID=dash15202;PWD=your-cloud-db2-password;",
         "hostname": "dashdb-entry-yp-dal9-08.services.dal.bluemix.net",
         "jdbcurl": "jdbc:db2://dashdb-entry-yp-dal9-08.services.dal.bluemix.net:50000/BLUDB",
         "ssldsn": "DATABASE=BLUDB;HOSTNAME=dashdb-entry-yp-dal9-08.services.dal.bluemix.net;PORT=50001;PROTOCOL=TCPIP;UID=dash15202;PWD=your-cloud-db2-password;Security=SSL;",
-       "uri": "db2://dash15202:gvQ0O8_u_CcQ@dashdb-entry-yp-dal9-08.services.dal.bluemix.net:50000/BLUDB",
-       "password": "your-cloud-db2-password"
+        "uri": "db2://dash15202:gvQ0O8_u_CcQ@dashdb-entry-yp-dal9-08.services.dal.bluemix.net:50000/BLUDB",
+        "password": "your-cloud-db2-password"
     }
 
+
+The jdbcurl in this sample DB2 service credentials is:
+
+    "jdbcurl": "jdbc:db2://dashdb-entry-yp-dal9-08.services.dal.bluemix.net:50000/BLUDB",
 
 Copy "jdbcurl" "username" and "password" from IBM Cloud DB2 service credential and put it in the following spl file  
 
 
-     // *******************************************************************************
-     // * Copyright (C) 2018 International Business Machines Corporation
-     // * All Rights Reserved
-     // *******************************************************************************
-     namespace application;
+    // *******************************************************************************
+    // * Copyright (C) 2018 International Business Machines Corporation
+    // * All Rights Reserved
+    // *******************************************************************************
+    namespace application; 
+    use com.ibm.streamsx.jdbc::* ;
+    // *******************************************************************************
+    // JDBCDb2Cloud.spl demonstrates how to 
+    // create a table 
+    // insert data into table
+    // select data from table 
+    // and drop table
+    // via JDBCRun operator.
+    // 
+    // To connect to database, the following parameters need to be specified:
+    // jdbcDriverLib : the jdbc driver library (download the jdbc driver and store it in opt folder, 
+    // e.g.   opt/db2jcc4.jar)
+    // jdbcClassName : the class name for jdbc driver (e.g. com.ibm.db2.jcc.DB2Driver)
+    // jdbcUrl       : the database URL. (e.g. jdbc:db2://<server:port>/<database>)
+    // jdbcUser      : the database user on whose behalf the connection is being made.
+    // jdbcPassword  : the database user’s password.
+    // 
+    // In the SPL sample:
+    // create Creates a table on databce       
+    // insert operator demonstrates how to run SQL statement with parameter markers via statement/statementParamAttrs parameters
+    // select operator demonstrates how to run SQL statement from stream 
      
-     use com.ibm.streamsx.jdbc::* ;
-     // *******************************************************************************
-     // JDBCRunSample demonstrates how to insert/select data into/from database using
-     // JDBCRun operator.
-     // 
-     // To connect to database, the following parameters need to be specified:
-     // jdbcDriverLib: the jdbc driver library (download the jdbc driver and store it in opt folder, 
-     // e.g.   opt/db2jcc4.jar)
-     // * * jdbcClassName: the class name for jdbc driver (e.g. com.ibm.db2.jcc.DB2Driver)
-     // * * jdbcUrl: the database URL. (e.g. jdbc:db2://<server:port>/<database>)
-     // * * jdbcUser:  the database user on whose behalf the connection is being made.
-     // * * jdbcPassword: the user’s password.
-     // 
-     // In the SPL sample:
-     // * * "insert" operator demonstrates how to run SQL statement with parameter markers via statement/statementParamAttrs parameters
-     // "select" operator demonstrates how to run SQL statement from stream attribute via statementAttr parameter
-     
-     // ******************************************************************************
-     composite JDBCDb2Cloud
-     {
+    // ******************************************************************************
+    composite JDBCDb2Cloud
+    {
 	param
 		expression<rstring> $jdbcDriverLib : getSubmissionTimeValue("jdbcDriverLib", "opt/db2jcc4.jar" );
 		expression<rstring> $jdbcClassName : getSubmissionTimeValue("jdbcClassName", "com.ibm.db2.jcc.DB2Driver" );
-		expression<rstring> $jdbcUrl       : getSubmissionTimeValue("jdbcUrl","jdbc:db2://dashdb-entry-yp-dal109-08.services.dal.bluemix.net:50000/BLUDB");
+		expression<rstring> $jdbcUrl       : getSubmissionTimeValue("jdbcUrl","jdbc:db2://dashdb-entry-yp-dal19-08.services.dal.bluemix.net:50000/BLUDB");
 		expression<rstring> $jdbcUser      : getSubmissionTimeValue("jdbcUser","dash15202") ;
 		expression<rstring> $jdbcPassword  : getSubmissionTimeValue("jdbcPassword","your-cloud-db2-password") ;
 		
@@ -159,61 +170,61 @@ Copy "jdbcurl" "username" and "password" from IBM Cloud DB2 service credential a
 				statement : "DROP TABLE JDBCRUN_SAMPLE" ;
 		}
 
-     }
+    }
+
 
 ### 4 - Make the SPL application
 
 create a Makefile and run make
 
-      #####################################################################
-      # Copyright (C)2014, 2018 International Business Machines Corporation and
-      # others. All Rights Reserved.
-      #####################################################################
+    #####################################################################
+    # Copyright (C)2014, 2018 International Business Machines Corporation and
+    # others. All Rights Reserved.
+    #####################################################################
  
-     .PHONY: all clean
+    .PHONY: all clean
  
-     SPLC_FLAGS = -t $(STREAMS_INSTALL)/toolkits/com.ibm.streamsx.jdbc  --data-directory data
-     //SPLC_FLAGS = -t ../streamsx.jdbc/com.ibm.streamsx.jdbc  --data-directory data
+    SPLC_FLAGS = -t $(STREAMS_INSTALL)/toolkits/com.ibm.streamsx.jdbc  --data-directory data
+    //SPLC_FLAGS = -t ../streamsx.jdbc/com.ibm.streamsx.jdbc  --data-directory data
  
-     SPLC = $(STREAMS_INSTALL)/bin/sc
+    SPLC = $(STREAMS_INSTALL)/bin/sc
+    SPL_CMD_ARGS ?=
+    SPL_COMP1NAME=JDBCDb2Cloud 
+    SPL_MAIN_COMPOSITE1 = application::$(SPL_COMP1NAME)
+    BUILD_OUTPUT_DIR = output
  
-     SPL_CMD_ARGS ?=
-     SPL_COMP1NAME=JDBCDb2Cloud 
-     SPL_MAIN_COMPOSITE1 = application::$(SPL_COMP1NAME)
-     BUILD_OUTPUT_DIR = output
+    all: clean
+             $(SPLC) $(SPLC_FLAGS) -M  $(SPL_MAIN_COMPOSITE1) --output-dir ./$(BUILD_OUTPUT_DIR)  $(SPL_CMD_ARGS)
  
-     all: data clean
- 	$(SPLC) $(SPLC_FLAGS) -M  $(SPL_MAIN_COMPOSITE1) --output-dir ./$(BUILD_OUTPUT_DIR)  $(SPL_CMD_ARGS)
- 
-    data:
- 	mkdir data
     clean:
- 	$(SPLC) $(SPLC_FLAGS) -C -M $(SPL_MAIN_COMPOSITE1) --output-dir output
- 	-rm -rf toolkit.xml
- 	-rm -rf data/output.csv
-
+             $(SPLC) $(SPLC_FLAGS) -C -M $(SPL_MAIN_COMPOSITE1) --output-dir output
+ 	     -rm -rf toolkit.xml
+ 	
 
 ### 5 - Run the SPL application
 
-Change the database credentials in SPL file with your database credentials and run
+Change the database credentials in SPL file with your IBM DB2 database credentials and run
 
- $> make
+    $> make
 
 Start the application with
 
- $> output/bin/standalone
+   $> output/bin/standalone
 
-6 - check the SQL message
+### 6 - Submit the spl application on IBM Streams Cloud
 
-Change the statement in SPL file to
+Create a Streaming Analytics on IBM Cloud
 
-statement : "SELECT * FROM JDBCRUN_SAMPLE" ;
+https://console.bluemix.net/catalog/?search=streams
 
-The table TEST2 doesn't exist in the database
+Start the service
 
-$> make
-$> output/bin/standalone
+Lunch the application
 
-The JDCBRun operator delivers the following SQL code and SQL message, because the table TEST2 does not exist.
+It starts the IBM Streams console.
 
- sqlCode: -204, sqlState: 42704, sqlMessage: "DB2INST1.TEST2" is an undefined name.. SQLCODE=-204, SQLSTATE=42704, DRIVER=4.16.53
+Now it is possible here to submit a SAB file as job 
+
+The SAB file is located in your project output directory:
+
+    output/application.JDBCDb2Cloud.sab
