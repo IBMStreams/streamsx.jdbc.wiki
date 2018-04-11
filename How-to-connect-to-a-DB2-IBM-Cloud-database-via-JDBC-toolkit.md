@@ -177,7 +177,7 @@ Copy "jdbcurl" "username" and "password" from IBM Cloud DB2 service credential a
 
 ### 4 - Make the SPL application
 
-create a Makefile and run make
+Create a Makefile and run make
 
     #####################################################################
     # Copyright (C)2014, 2018 International Business Machines Corporation and
@@ -196,12 +196,14 @@ create a Makefile and run make
     BUILD_OUTPUT_DIR = output
  
     all: clean
-             $(SPLC) $(SPLC_FLAGS) -M  $(SPL_MAIN_COMPOSITE1) --output-dir ./$(BUILD_OUTPUT_DIR)  $(SPL_CMD_ARGS)
+            $(SPLC) $(SPLC_FLAGS) -M  $(SPL_MAIN_COMPOSITE1) --output-dir ./$(BUILD_OUTPUT_DIR)  $(SPL_CMD_ARGS)
  
     clean:
-             $(SPLC) $(SPLC_FLAGS) -C -M $(SPL_MAIN_COMPOSITE1) --output-dir output
- 	     -rm -rf toolkit.xml
+            $(SPLC) $(SPLC_FLAGS) -C -M $(SPL_MAIN_COMPOSITE1) --output-dir output
+            -rm -rf toolkit.xml
  	
+
+Be aware of tabs in Makefile
 
 ### 5 - Run the SPL application
 
