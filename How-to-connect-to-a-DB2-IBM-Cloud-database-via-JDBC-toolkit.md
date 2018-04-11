@@ -209,7 +209,11 @@ Change the database credentials in SPL file with your IBM DB2 database credentia
 
 Start the application with
 
-   $> output/bin/standalone
+    $> output/bin/standalone
+
+Or you can submit the job on your local Streams server with:
+
+    $ streamtool submitjob output/application.JDBCDb2Cloud.sab
 
 ### 6 - Submit the spl application on IBM Streams Cloud
 
