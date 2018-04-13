@@ -18,8 +18,6 @@ and copy them in the **opt** directory in your project workspace:
     JDBCHbase/opt/phoenix-queryserver-client-4.9.0-HBase-1.1.jar
 
 
-    JDBCHbase/Makefile
-    JDBCHbase/application/JDBCHbase.spl
 
 
 ### 2 - Create an Analytics Engine service on IBM Cloud and create a service credential
@@ -73,6 +71,16 @@ The jdbcurl in this sample DB2 service credentials is:
 	
 Copy "jdbcurl" "user" and "password" from IBM Analytics Engine service credential and put it in the following spl file  
 
+
+### 3 - Create a SPL application
+
+Crete a directory in your workspace and copy the following SPL file into application directory
+
+    ~/workspace/JDBCHbase/application/JDBCHbase.spl
+    ~/workspace/JDBCHbase/Makefile
+
+
+  
 
     // *******************************************************************************
     // * Copyright (C) 2018 International Business Machines Corporation
