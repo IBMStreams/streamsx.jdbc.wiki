@@ -80,6 +80,8 @@ Crete a directory in your workspace and copy the following SPL file into applica
     ~/workspace/JDBCHbase/Makefile
 
 
+JDBCHbase.spl
+
   
 
     // *******************************************************************************
