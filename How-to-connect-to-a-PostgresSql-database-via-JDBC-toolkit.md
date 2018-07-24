@@ -10,16 +10,29 @@ copy the driver jar library **postgresql-42.1.3.jar** in to opt directory
 
 login as root
 
-install postgres and start service postgresql 
+install postgresql and start service postgresql 
 
-     yum install postgres*
+     yum install postgresql*
 
      su - postgres
      mkdir -p /var/lib/pgsql/data
      initdb -D /var/lib/pgsql/data
+
+Add or edit the following line in your /var/lib/pgsql/data/postgresql.conf :
+
+    listen_addresses = '*'
+
+Add the following line as the first line of /var/lib/pgsql/data/pg_hba.conf. 
+It allows access to all databases for all users with an encrypted password:
+
+     # TYPE DATABASE USER CIDR-ADDRESS  METHOD
+     host  all  all 0.0.0.0/0 md5
+
+Change user o root and start the service postgresql and check the service status.   
+
      exit
      service postgresql restart
-     service postgresql status
+     service postgresql status -l
 
 Create database and a test table.
 
@@ -28,6 +41,7 @@ Create database and a test table.
 
      postgres=# CREATE DATABASE STREAMS OWNER postgres;
      CREATE DATABASE
+     postgres=# \c streams
      postgres=# ALTER USER "postgres" WITH PASSWORD 'postpass';
      ALTER ROLE
      postgres=# CREATE TABLE streamsTable ( personid int, lastname varchar(255), firstname varchar(255), address      varchar(255), city varchar(255));
@@ -41,7 +55,18 @@ Create database and a test table.
      ----------+----------+-------------+------------------+--------
      1234 | myName   | myFistName  | Berliner Street  | Berlin
      2345 | myName2  | myFistName2 | Berliner Street2 | Berlin
-    (2 rows)
+     (2 rows)
+     postgres=# \q
+
+Check the port from streams server
+Der default port for postgres is 5432
+for example
+
+    telnet 90.300.101.203 5432
+    Trying 90.300.101.203...
+    Connected to 90.300.101.203.
+    Escape character is '^]'.
+ 
 
 
 ### 3 - Create a SPL project in your Streams server
