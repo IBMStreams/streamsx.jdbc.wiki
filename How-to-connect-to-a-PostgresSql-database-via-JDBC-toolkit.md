@@ -10,14 +10,39 @@ copy the driver jar library **postgresql-42.1.3.jar** in to opt directory
 
 login as root
 
+install postgres and start service postgresql 
+
+     yum install postgres*
+
+     su - postgres
+     mkdir -p /var/lib/pgsql/data
+     initdb -D /var/lib/pgsql/data
+     exit
+     service postgresql restart
+     service postgresql status
+
+Create database and a test table.
+
      su - postgres
      -bash-4.1$ psql
+
      postgres=# CREATE DATABASE STREAMS OWNER postgres;
+     CREATE DATABASE
      postgres=# ALTER USER "postgres" WITH PASSWORD 'postpass';
-     # create a sample table in your database
-     streams=# CREATE TABLE streamsTable ( personid int, lastname varchar(255), firstname varchar(255), address      varchar(255), city varchar(255));
-     # insert some rows into table
-     streams=# INSERT INTO streamsTable VALUES (1234, 'myName', 'myFistName', 'Berliner Street', 'Berlin'
+     ALTER ROLE
+     postgres=# CREATE TABLE streamsTable ( personid int, lastname varchar(255), firstname varchar(255), address      varchar(255), city varchar(255));
+     CREATE TABLE
+     postgres=# INSERT INTO streamsTable VALUES (1234, 'myName', 'myFistName', 'Berliner Street', 'Berlin');
+     INSERT 0 1
+     postgres=# INSERT INTO streamsTable VALUES (2345, 'myName2', 'myFistName2', 'Berliner Street2', 'Berlin');
+     INSERT 0 1
+     postgres=# select * from streamsTable;
+     personid | lastname |  firstname  |     address      |  city
+     ----------+----------+-------------+------------------+--------
+     1234 | myName   | myFistName  | Berliner Street  | Berlin
+     2345 | myName2  | myFistName2 | Berliner Street2 | Berlin
+    (2 rows)
+
 
 ### 3 - Create a SPL project in your Streams server
 
