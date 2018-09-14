@@ -64,7 +64,7 @@ login as oracle and start the sqlplus
  JDBCOracle/application/JDBCOracle.spl
 
 
-     #####################################################################
+     /*###################################################################
      # Copyright (C)2014, 2017 International Business Machines Corporation and
      # others. All Rights Reserved.
      #####################################################################
