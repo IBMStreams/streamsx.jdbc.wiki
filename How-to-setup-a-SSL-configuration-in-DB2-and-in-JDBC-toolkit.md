@@ -7,10 +7,12 @@ https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.db2.luw.adm
 
 At first, we must create SSL keys and change the DB2 configuration.
 
-## SSL_SVCENAME (SSL port)
+## Add SSL_SVCENAME (SSL port) to services
 
 Add the SSL service port to the /etc/services .
+
 The SSL_SVCENAME is this example **db2ssl** . 
+
 login as root add the following line at the end of file /etc/services .
 
     db2ssl    50005/tcp
