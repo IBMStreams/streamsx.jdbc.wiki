@@ -7,7 +7,7 @@ https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.db2.luw.adm
 
 At first, we must create SSL keys and change the DB2 configuration.
 
-## Add SSL_SVCENAME (SSL port) to services
+### Add SSL_SVCENAME (SSL port) to services
 
 Add the SSL service port to the /etc/services .
 
@@ -25,7 +25,7 @@ In our example the SSL port is **50005** and the db2 instance owner is **db2inst
     db2ssl           50005/tcp
 
 ///////////////////////////////////////////////////////////////////
-## Global Security Kit
+### Global Security Kit
 The IBM® Global Security Kit **(GSKit)** supports the use of the SSL protocol to protect DB2® client server communications over the network. 
 login as db2 instance owner and add **gskit** libraries and programs to your path
 
@@ -39,7 +39,7 @@ and
     
     source ~/.bashrc
 
-## Create SSL keys and update the db2 configuration parameters.
+### Create SSL keys and update the db2 configuration parameters.
 The following sample describes how to create the SSL keys.
 You can adapt the shell script with your password and your DN information.
 Create a shell script in your db2 instance owner (db2inst1) home directory.
@@ -100,14 +100,14 @@ It creates keys, changes the DB2 configuration, **stops the database** and start
 
 
 ///////////////////////////////////////////////////////////////////
-## Check the ports
+### Check the ports
     sudo lsof -i |grep db2
     db2sysc   16568 db2inst1    8u  IPv4  53077    0t0  TCP *:db2c_db2inst1 (LISTEN)
     db2sysc   16568 db2inst1    9u  IPv4  53078    0t0  TCP *:db2ssl (LISTEN)
 
 
 ///////////////////////////////////////////////////////////////////
-## Transfer the storkey to your client
+### Transfer the storkey to your client
 copy keystore.jks to your client in opt/ directory of your JDBC project.
 
 copy the latest DB2 jdbc drive jar file **db2jcc4.jar** also into opt/ directory
@@ -120,7 +120,7 @@ http://www-01.ibm.com/support/docview.wss?uid=swg21363866
  
 ///////////////////////////////////////////////////////////////////
 
-## SPL example for JDBCRun operator
+### SPL example for JDBCRun operator
 Befor you compile this spl file you have to adapt the db2-server-name and 
 the passwords.
 
