@@ -95,7 +95,7 @@ login as db2inst1 on your DB2 server
      use com.ibm.streamsx.jdbc::* ;
      use com.ibm.streamsx.jdbc.types::* ;
      /*******************************************************************************
-      * JDBCRunErrorPort demonstrates how to Error Port with JDBCRun operator.
+      * JDBCRunErrorPort demonstrates how to use Error Port with JDBCRun operator.
       *******************************************************************************/
      composite JDBCDb2
      {
