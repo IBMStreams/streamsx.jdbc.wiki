@@ -53,7 +53,7 @@ And add the following lines in file createSSL.sh.
     HOSTNAME=`hostname`
     SSLPASSWORD="sslPassw0rd"
 
-    # check the db2 sl port in /etc/services
+    # check the db2 ssl port in /etc/services
     SSL_PORT=`cat /etc/services | grep db2ssl | awk -F" " {'print $2'} | awk -F"/" {'print $1'}`
     echo "DB2 server hostname = $HOSTNAME   ssl port=$SSL_PORT ssl password =$SSLPASSWORD"
     chrlen=${#SSL_PORT}
