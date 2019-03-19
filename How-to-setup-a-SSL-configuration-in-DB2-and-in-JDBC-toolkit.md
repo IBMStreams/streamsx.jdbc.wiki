@@ -51,10 +51,19 @@ And add the following lines in file createSSL.sh.
 
     #!/bin/bash
     HOSTNAME=`hostname`
-    SSL_PORT=50005
     SSLPASSWORD="sslPassw0rd"
 
+    # check the db2 sl port in /etc/services
+    SSL_PORT=`cat /etc/services | grep db2ssl | awk -F" " {'print $2'} | awk -F"/" {'print $1'}`
     echo "DB2 server hostname = $HOSTNAME   ssl port=$SSL_PORT ssl password =$SSLPASSWORD"
+    chrlen=${#SSL_PORT}
+    if [ $chrlen -lt 2 ]
+    then
+       echo "Please add a ssl port for db2 in  your /etc/services"
+       echo "for example:"
+       echo "db2ssl 50005/tcp"    
+       exit
+    fi
 
     rm -rf ssl
     mkdir ssl
