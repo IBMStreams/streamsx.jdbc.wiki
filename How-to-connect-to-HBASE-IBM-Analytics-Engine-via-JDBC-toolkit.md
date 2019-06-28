@@ -1,19 +1,20 @@
 # How to connect to the HBASE database of Analytics Engine on IBM Cloud via JDBC toolkit
 
+HBase is not a direct replacement for a classic SQL database, however Apache Phoenix project provides a SQL layer for HBase as well as JDBC driver that can be integrated with various analytics and business intelligence applications. 
+
 This document describes a step by step instruction to connect to a HBASE database on IBM cloud 
 
 via **JDBC** toolkit.
 
 ### 1 - Download the phoenix jdbc drivers from:
 
-
 https://github.com/IBM-Cloud/IBM-Analytics-Engine/tree/master/jdbcsamples/TestPhoenix/lib
 
 and copy them in the **opt** directory in your project workspace:
 
-	JDBCHbase/opt/phoenix-4.9.0-HBase-1.1-client.jar       
-	JDBCHbase/opt/phoenix-queryserver-4.9.0-HBase-1.1.jar         
-	JDBCHbase/opt/phoenix-tracing-webapp-4.9.0-HBase-1.1.jar
+    JDBCHbase/opt/phoenix-4.9.0-HBase-1.1-client.jar       
+    JDBCHbase/opt/phoenix-queryserver-4.9.0-HBase-1.1.jar         
+    JDBCHbase/opt/phoenix-tracing-webapp-4.9.0-HBase-1.1.jar
     JDBCHbase/opt/phoenix-4.9.0-HBase-1.1-queryserver.jar  
     JDBCHbase/opt/phoenix-queryserver-client-4.9.0-HBase-1.1.jar
 
