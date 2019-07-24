@@ -2,7 +2,7 @@
 
 HBase is not a direct replacement for a classic SQL database, however Apache Phoenix project provides a SQL layer for HBase as well as JDBC driver that can be integrated with various analytics and business intelligence applications. 
 
-This document describes a step by step instruction to connect to a HBASE database on IBM cloud 
+This document describes a step by step instruction to connect to a HBase database on IBM Analytic Engine on cloud 
 
 via **JDBC** toolkit.
 
