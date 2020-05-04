@@ -11,7 +11,7 @@ tar -xzvf sqljdbc_8.2.0.0_enu.tar.gz
 cp mssql-jdbc-8.2.0.jre11.jar $HOME/workspace/JdbcMssql/opt/
 ```
 ## 2 - Create a database in your MS SQL 
-Login in you MS SQL sever start the `sqlcmd` tool and create a database.
+Login in your MS SQL sever, start the `sqlcmd` tool and create a database.
 
 ```
 sqlcmd -U sa -P mssql_password
@@ -55,6 +55,7 @@ data into/from database using JDBCRun operator.
 There are 3 ways to specifies the SQL statement in a JDBCRun operator:
 
 1- statement
+
 This parameter specifies the value of any valid SQL or stored procedure statement. 
 For example:
 ```
@@ -62,6 +63,7 @@ statement : "SELECT * FROM MSSQL_TABLE";
 ```
 
 2- statement and statementParamAttrs
+
 In this case the SQL `statement` has one or several '?' as placeholder.
 
 And the `statementParamAttrs` specifies the value of statement parameters, that coming via Input stream. 
@@ -73,8 +75,10 @@ statementParamAttrs : "ID, NAME, AGE" ;
 
 3- statementAttr
 This parameter specifies the value of complete SQL or stored procedure statement that is from stream attribute (no parameter markers). 
-In the following sample `dropTableStatement` creates a SQL statement in output port and JDBCRun uses gets 
-this sQL statement in input port and sets it in `statementAttr` parameter
+
+In the following sample `dropTableStatement` creates a SQL statement in output port and JDBCRun gets 
+this sQL statement in input port and sets it in `statementAttr` parameter.
+
 ```
       stream<rstring drop_sql> dropTableStatement = Beacon()
         {
