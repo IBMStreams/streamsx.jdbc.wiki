@@ -4,10 +4,11 @@ This document describes a step by step instruction to connect to a Microsoft SQL
 
 ## 1 - Download the Microsoft SQL jdbc driver (sqljdbc_8.2.0.0_enu.tar.gz) from:
 https://docs.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server?view=sql-server-ver15
-Copy `mssql-jdbc-8.2.0.jre11.jar` in opt directory in your SPL project
+
+And copy `mssql-jdbc-8.2.0.jre11.jar` in `opt` directory of your SPL project
 ```
 tar -xzvf sqljdbc_8.2.0.0_enu.tar.gz
-cp mssql-jdbc-8.2.0.jre11.jar $HOME/workspace/JdbcMssql/opt
+cp mssql-jdbc-8.2.0.jre11.jar $HOME/workspace/JdbcMssql/opt/
 ```
 ## 2 - Create a database in your MS SQL 
 ```
@@ -36,7 +37,6 @@ SPLC = $(STREAMS_INSTALL)/bin/sc
 SPL_CMD_ARGS ?= --data-directory=data -t $(JDBC_TOOLKIT_INSTALL)
 SPL_MAIN_COMPOSITE = application::JdbcMssql
 
-
 all: distributed
 
 distributed:
@@ -49,6 +49,49 @@ clean:
 
 
 ## 5- Create a SPL file
+The following SPL file demonstrates how to connect to a MS SQL database and insert/select 
+data into/from database using JDBCRun operator.
+
+There are 3 ways to specifies the SQL statement in a JDBCRun operator:
+
+1- statement
+This parameter specifies the value of any valid SQL or stored procedure statement. 
+For example 
+```
+statement : "SELECT * FROM MSSQL_TABLE";
+```
+
+2- statement and statementParamAttrs
+In this case the SQL `statement` has one or several '?' as placeholder.
+
+And the `statementParamAttrs` specifies the value of statement parameters, that coming via Input stream. 
+For example:
+```
+statement : "INSERT INTO MSSQL_TABLE (ID, NAME, AGE) VALUES (?, ?, ?)" ;
+statementParamAttrs : "ID, NAME, AGE" ;
+```
+
+3- statementAttr
+This parameter specifies the value of complete SQL or stored procedure statement that is from stream attribute (no parameter markers). 
+In the follwing sample `dropTableStatement` creates a SQL statement in output port and JDBCRun uses gets 
+this sQL statement in input port and sets it in `statementAttr` parameter
+```
+      stream<rstring drop_sql> dropTableStatement = Beacon()
+        {
+            param
+                iterations : 1u ;
+            output
+                dropTableStatement : drop_sql = "DROP TABLE IF EXISTS MSSQL_TABLE";
+        }
+       stream<resultSchema> dropTable = JDBCRun(dropTableStatement)
+         {
+            param
+                ...
+                ...
+                statementAttr : drop_sql;
+        }
+```
+
 
 ```
 /*******************************************************************************
@@ -60,14 +103,22 @@ clean:
  * JdbcMssql demonstrates how to connect to a MS SQL database and insert/select 
  * data into/from database using JDBCRun operator.
  * 
- * To connect to database, the following parameters need to be specified:
- * jdbcDriverLib: the jdbc driver library (download the jdbc driver and store it in opt folder:
- * opt/mssql-jdbc-8.2.0.jre8.jar
- * jdbcClassName: The class name for mssql jdbc driver com.microsoft.sqlserver.jdbc.SQLServerDriver
- * jdbcUrl: The database URL. (jdbc:sqlserver://<server:port;databaseName=db_name)
- * e.g. jdbcUrl", "jdbc:sqlserver://my_mssql.ibm.com:1433;databaseName=STREAMS;"
- * jdbcUser: The database user on whose behalf the connection is being made.
- * jdbcPassword: the user’s password.
+ * To connect to database, the following 5 parameters needed to be specified:
+ * 1- The jdbc driver library (download the jdbc driver and store it in opt folder:
+ * jdbcDriverLib: "opt/mssql-jdbc-8.2.0.jre8.jar";
+ *
+ * 2- The class name for mssql jdbc driver
+ * jdbcClassName: "com.microsoft.sqlserver.jdbc.SQLServerDriver"
+ *
+ * 3- The database URL. (jdbc:sqlserver://<server:port;databaseName=db_name)
+ * e.g.
+ * jdbcUrl: "jdbc:sqlserver://my_mssql.ibm.com:1433;databaseName=STREAMS;"
+ *
+ * 4- The database user on whose behalf the connection is being made.
+ * jdbcUser: "sa";
+ *
+ * 5- The database user’s  password 
+ * jdbcPassword: "mssql_password"
  * 
  * In the SPL sample:
  * "dropTable" drop table if exists
@@ -117,13 +168,15 @@ composite JdbcMssql
                 statementAttr : drop_sql;
         }
 
+
+
         stream<rstring drop_sql> createTableStatement = Beacon()
         {
             param
                 iterations : 1u ;
                 initDelay : 3.0;
             output
-                createTableStatement : drop_sql = "CREATE TABLE MSSQL_TABLE (ID INTEGER, NAME CHAR(20), AGE INTEGER)";
+                createTableStatement : create_sql = "CREATE TABLE MSSQL_TABLE (ID INTEGER, NAME CHAR(20), AGE INTEGER)";
         }
 
         stream<resultSchema> createTable = JDBCRun(createTableStatement)
@@ -134,7 +187,7 @@ composite JdbcMssql
                 jdbcUrl : $jdbcUrl ;
                 jdbcUser : $jdbcUser ;
                 jdbcPassword : $jdbcPassword ;
-                statementAttr : drop_sql;
+                statementAttr : create_sql;
         }
 
 
@@ -167,6 +220,8 @@ composite JdbcMssql
                 statement : "INSERT INTO MSSQL_TABLE (ID, NAME, AGE) VALUES (?, ?, ?)" ;
                 statementParamAttrs : "ID, NAME, AGE" ;
         }
+
+
         
         stream<insertSchema> creteSelectStreams = Beacon()
         {
