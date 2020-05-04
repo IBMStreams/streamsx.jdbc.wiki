@@ -5,15 +5,15 @@ This document describes a step by step instruction to connect to a Microsoft SQL
 ## 1 - Download the Microsoft SQL jdbc driver (sqljdbc_8.2.0.0_enu.tar.gz) from:
 https://docs.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server?view=sql-server-ver15
 
-And copy `mssql-jdbc-8.2.0.jre11.jar` in `opt` directory of your SPL project
+And copy `mssql-jdbc-8.2.0.jre11.jar` in `opt` directory of your SPL project.
 ```
 tar -xzvf sqljdbc_8.2.0.0_enu.tar.gz
 cp mssql-jdbc-8.2.0.jre11.jar $HOME/workspace/JdbcMssql/opt/
 ```
 ## 2 - Create a database in your MS SQL 
-```
-login in you MS SQL sever start the sqlplus
+Login in you MS SQL sever start the `sqlcmd` tool and create a database.
 
+```
 sqlcmd -U sa -P mssql_password
 1> CREATE DATABASE STREAMS
 2> GO
@@ -56,7 +56,7 @@ There are 3 ways to specifies the SQL statement in a JDBCRun operator:
 
 1- statement
 This parameter specifies the value of any valid SQL or stored procedure statement. 
-For example 
+For example:
 ```
 statement : "SELECT * FROM MSSQL_TABLE";
 ```
@@ -73,7 +73,7 @@ statementParamAttrs : "ID, NAME, AGE" ;
 
 3- statementAttr
 This parameter specifies the value of complete SQL or stored procedure statement that is from stream attribute (no parameter markers). 
-In the follwing sample `dropTableStatement` creates a SQL statement in output port and JDBCRun uses gets 
+In the following sample `dropTableStatement` creates a SQL statement in output port and JDBCRun uses gets 
 this sQL statement in input port and sets it in `statementAttr` parameter
 ```
       stream<rstring drop_sql> dropTableStatement = Beacon()
@@ -122,7 +122,7 @@ this sQL statement in input port and sets it in `statementAttr` parameter
  * 
  * In the SPL sample:
  * "dropTable" drop table if exists
- * "createTable" create a new table via statementAttr
+ * "createTable" create a new table via statementAttr parameter
  * "insert" operator demonstrates how to run SQL statement with parameter markers 
  * via statement/statementParamAttrs parameters
  * "select" operator demonstrates how to run SQL statement from stream attribute via 
