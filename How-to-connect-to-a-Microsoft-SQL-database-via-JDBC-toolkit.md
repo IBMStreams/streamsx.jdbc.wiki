@@ -1,5 +1,55 @@
 # How to connect to a Microsoft SQL database via JDBC toolkit
 
+This document describes a step by step instruction to connect to a Microsoft SQL database via JDBC toolkit and insert/select rows into/from database.
+
+## 1 - Download the Microsoft SQL jdbc driver (sqljdbc_8.2.0.0_enu.tar.gz) from:
+https://docs.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server?view=sql-server-ver15
+Copy `mssql-jdbc-8.2.0.jre11.jar` in opt directory in your SPL project
+```
+tar -xzvf sqljdbc_8.2.0.0_enu.tar.gz
+cp mssql-jdbc-8.2.0.jre11.jar $HOME/workspace/JdbcMssql/opt
+```
+## 2 - Create a database in your MS SQL 
+```
+login in you MS SQL sever start the sqlplus
+
+sqlcmd -U sa -P mssql_password
+1> CREATE DATABASE STREAMS
+2> GO
+```
+## 3- Create a SPL project in your Streams server
+For example in $HOEM/workspace/JdbcMssql
+```
+$HOEM/workspace/JdbcMssql/application/JdbcMssql.spl
+$HOEM/workspace/JdbcMssql/Makefile
+$HOEM/workspace/JdbcMssql/opt/mssql-jdbc-8.2.0.jre11.jar
+```
+## 4- Create a Mekefile
+```
+.PHONY: all distributed clean 
+
+JDBC_TOOLKIT_INSTALL = $(STREAMS_INSTALL)/toolkits/com.ibm.streamsx.jdbc
+
+SPLC_FLAGS ?= -a
+SPLC = $(STREAMS_INSTALL)/bin/sc
+
+SPL_CMD_ARGS ?= --data-directory=data -t $(JDBC_TOOLKIT_INSTALL)
+SPL_MAIN_COMPOSITE = application::JdbcMssql
+
+
+all: distributed
+
+distributed:
+	JAVA_HOME=$(STREAMS_INSTALL)/java $(SPLC) $(SPLC_FLAGS) -M $(SPL_MAIN_COMPOSITE) $(SPL_CMD_ARGS)
+
+clean: 
+	$(SPLC) $(SPLC_FLAGS) -C -M $(SPL_MAIN_COMPOSITE)
+	rm -rf output
+```
+
+
+## 5- Create a SPL file
+
 ```
 /*******************************************************************************
 * Copyright (C) 2020 International Business Machines Corporation
@@ -38,9 +88,9 @@ composite JdbcMssql
     param
         expression<rstring> $jdbcDriverLib : getSubmissionTimeValue("jdbcDriverLib", "opt/mssql-jdbc-8.2.0.jre8.jar") ;
         expression<rstring> $jdbcClassName : getSubmissionTimeValue("jdbcClassName", "com.microsoft.sqlserver.jdbc.SQLServerDriver") ;
-        expression<rstring> $jdbcUrl : getSubmissionTimeValue("jdbcUrl", "jdbc:sqlserver://mssql1.fyre.ibm.com:1433;databaseName=STREAMS;") ;
+        expression<rstring> $jdbcUrl : getSubmissionTimeValue("jdbcUrl", "jdbc:sqlserver://mymssql.ibm.com:1433;databaseName=STREAMS;") ;
         expression<rstring> $jdbcUser : getSubmissionTimeValue("jdbcUser", "sa") ;
-        expression<rstring> $jdbcPassword : getSubmissionTimeValue("jdbcPassword", "Ibm2blue-") ;
+        expression<rstring> $jdbcPassword : getSubmissionTimeValue("jdbcPassword", "mssql_password") ;
     type
         insertSchema = int32 ID, rstring NAME, int32 AGE ;
         selectSchema = int32 ID, rstring NAME, int32 AGE ;
