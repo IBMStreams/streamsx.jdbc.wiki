@@ -57,6 +57,7 @@ There are 3 ways to specifies the SQL statement in a JDBCRun operator:
 1- `statement`
 
 This parameter specifies the value of any valid SQL or stored procedure statement. 
+
 For example:
 ```
 statement : "SELECT * FROM MSSQL_TABLE";
@@ -67,6 +68,7 @@ statement : "SELECT * FROM MSSQL_TABLE";
 In this case the SQL `statement` has one or several '?' as placeholder.
 
 And the `statementParamAttrs` specifies the value of statement parameters, that coming via Input stream. 
+
 For example:
 ```
 statement : "INSERT INTO MSSQL_TABLE (ID, NAME, AGE) VALUES (?, ?, ?)" ;
@@ -120,18 +122,20 @@ this sQL statement in input port and sets it in `statementAttr` parameter.
  * jdbcUrl: "jdbc:sqlserver://my_mssql.ibm.com:1433;databaseName=STREAMS;"
  *
  * 4- The database user on whose behalf the connection is being made.
+ * e.g.
  * jdbcUser: "sa";
  *
- * 5- The database user’s  password 
+ * 5- The database user’s  password .
+ * e.g.
  * jdbcPassword: "mssql_password"
  * 
  * In the SPL sample:
- * "dropTable" drop table if exists
- * "createTable" create a new table via statementAttr parameter
- * "insert" operator demonstrates how to run SQL statement with parameter markers 
- * via statement/statementParamAttrs parameters
+ * "dropTable" drop table if exists.
+ * "createTable" create a new table via statementAttr parameter.
+ * "insert" operator demonstrates how to run SQL statement with parameter markers
+ * via statement/statementParamAttrs parameters.
  * "select" operator demonstrates how to run SQL statement from stream attribute via 
- * statement/statementParamAttrs parameters
+ * statement/statementParamAttrs parameters.
  * 
  *******************************************************************************/
 namespace application ;
