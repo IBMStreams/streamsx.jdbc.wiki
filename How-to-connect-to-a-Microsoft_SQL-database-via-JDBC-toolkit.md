@@ -80,7 +80,7 @@ statementParamAttrs : "ID, NAME, AGE" ;
 This parameter specifies the value of complete SQL or stored procedure statement that is from stream attribute (no parameter markers). 
 
 In the following sample `dropTableStatement` creates a SQL statement in output port and JDBCRun gets 
-this sQL statement in input port and sets it in `statementAttr` parameter.
+this SQL statement in input port and forwards it via `statementAttr` parameter to the JDBC driver.
 
 ```
       stream<rstring drop_sql> dropTableStatement = Beacon()
