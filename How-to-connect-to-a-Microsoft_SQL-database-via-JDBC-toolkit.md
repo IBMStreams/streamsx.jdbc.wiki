@@ -145,16 +145,19 @@ use com.ibm.streamsx.jdbc.types::* ;
 
 composite JdbcMssql
 {
+
     param
         expression<rstring> $jdbcDriverLib : getSubmissionTimeValue("jdbcDriverLib", "opt/mssql-jdbc-8.2.0.jre8.jar") ;
         expression<rstring> $jdbcClassName : getSubmissionTimeValue("jdbcClassName", "com.microsoft.sqlserver.jdbc.SQLServerDriver") ;
         expression<rstring> $jdbcUrl : getSubmissionTimeValue("jdbcUrl", "jdbc:sqlserver://mymssql.ibm.com:1433;databaseName=STREAMS;") ;
         expression<rstring> $jdbcUser : getSubmissionTimeValue("jdbcUser", "sa") ;
         expression<rstring> $jdbcPassword : getSubmissionTimeValue("jdbcPassword", "mssql_password") ;
+
     type
         insertSchema = int32 ID, rstring NAME, int32 AGE ;
         selectSchema = int32 ID, rstring NAME, int32 AGE ;
         resultSchema = rstring RESULT;
+
     graph
  
         stream<rstring drop_sql> dropTableStatement = Beacon()
@@ -167,7 +170,7 @@ composite JdbcMssql
         }
 
         stream<resultSchema> dropTable = JDBCRun(dropTableStatement)
-         {
+        {
             param
                 jdbcDriverLib : $jdbcDriverLib ;
                 jdbcClassName : $jdbcClassName ;
@@ -232,7 +235,7 @@ composite JdbcMssql
 
 
         
-        stream<insertSchema> creteSelectStreams = Beacon()
+        stream<selectSchema> creteSelectStreams = Beacon()
         {
             param
                 iterations : 30u ;
@@ -243,7 +246,7 @@ composite JdbcMssql
                             AGE =((int32) IterationCount() * 4) ;
         }
 
-        stream<insertSchema> select = JDBCRun(creteSelectStreams)
+        stream<selectSchema> select = JDBCRun(creteSelectStreams)
         {
             param
                 jdbcDriverLib : $jdbcDriverLib ;
