@@ -99,7 +99,7 @@ this sQL statement in input port and sets it in `statementAttr` parameter.
         }
 ```
 
-
+## SPL file
 ```
 /*******************************************************************************
 * Copyright (C) 2020 International Business Machines Corporation
