@@ -44,11 +44,29 @@ The following sample describes how to create the SSL keys.
 You can adapt the shell script with your password and your DN information.
 Create a shell script in your db2 instance owner (db2inst1) home directory.
 
+You need the `keytool` to create keys.
+`keytool` is a part of JDK.
+If you have already installed a JDK, it creates usually a link in /use/bin/ JAVA_PATH/jre/bin/keytool.
+
+You can check it with
+```
+which keytool`
+```
+If you can not find it, you have to add the path of keytool to your .bashrc file.
+
+You can add the path of keytool to your .bashrc file.
+```
+export PATH=$PATH:/path/to/jre/bin
+Or
+export PATH=$PATH:$DB2INSTALL_FOLDER_VERSION/java/jdk64/bin/
+```
+
+
    vi createSSL.sh
 
 And add the following lines in file createSSL.sh.
   
-
+```
     #!/bin/bash
     HOSTNAME=`hostname`
     SSLPASSWORD="sslPassw0rd"
@@ -100,6 +118,7 @@ And add the following lines in file createSSL.sh.
 
     keytool -noprompt -import -file db2cert.pem -keystore keystore.jks -alias ltsdb2 -storepass $SSLPASSWORD
     ls -al keystore.jks
+```
 
 Save the file createSSL.sh and make it executable 
 
