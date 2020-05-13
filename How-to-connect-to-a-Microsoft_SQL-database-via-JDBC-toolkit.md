@@ -25,7 +25,7 @@ $HOEM/workspace/JdbcMssql/application/JdbcMssql.spl
 $HOEM/workspace/JdbcMssql/Makefile
 $HOEM/workspace/JdbcMssql/opt/mssql-jdbc-8.2.0.jre11.jar
 ```
-## 4- Create a Mekefile
+## 4- Create a Makefile
 ```
 .PHONY: all distributed clean 
 
