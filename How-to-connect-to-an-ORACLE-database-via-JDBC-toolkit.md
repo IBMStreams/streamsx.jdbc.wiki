@@ -1,6 +1,6 @@
 # How to connect to an ORACLE database via JDBC toolkit
 
-This document describes a step by step instruction to connect to an OARACLE database via JDBC toolkit 
+This document describes a step by step instruction to connect to an ORACLE database via JDBC toolkit 
 and get the SQL code and SQL message in case of any error.
 
 ## 1 - Download the ORACLE jdbc driver (ojdbc7.jar) from:
