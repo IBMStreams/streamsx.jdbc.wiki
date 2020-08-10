@@ -227,7 +227,7 @@ https://console.bluemix.net/catalog/?search=streams
 
 Start the service
 
-Lunch the application
+Launch the application
 
 It starts the IBM Streams console.
 
