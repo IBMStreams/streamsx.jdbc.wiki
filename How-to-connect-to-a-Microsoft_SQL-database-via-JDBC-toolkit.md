@@ -2,6 +2,13 @@
 
 This document describes a step by step instruction to connect to a Microsoft SQL database via JDBC toolkit and insert/select rows into/from database.
 
+This SPL application has been tested with Microsoft SQL Server 2017 (RTM-CU18) (KB4527377) - 14.0.3257.3 (X64) and JDBC driver.
+mssql-jdbc-8.2.0.jre11.jar.
+
+Every database vendor delivers one or more JAR libraries as JDBC driver. Please check the version of your database server and the version of JDBC driver libraries.
+
+
+
 ## 1 - Download the Microsoft SQL jdbc driver (sqljdbc_8.2.0.0_enu.tar.gz) from:
 https://docs.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server?view=sql-server-ver15
 
