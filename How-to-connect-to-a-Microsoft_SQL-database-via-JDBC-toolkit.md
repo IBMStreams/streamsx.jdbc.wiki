@@ -9,13 +9,15 @@ Every database vendor delivers one or more JAR libraries as JDBC driver. Please 
 
 
 
-## 1 - Download the Microsoft SQL jdbc driver (sqljdbc_8.2.0.0_enu.tar.gz) from:
+## 1 - Download the Microsoft SQL jdbc driver (sqljdbc_8.4.1.0_enu.tar.gz) from:
+
 https://docs.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server?view=sql-server-ver15
 
-And copy `mssql-jdbc-8.2.0.jre11.jar` in `opt` directory of your SPL project.
+
+And copy `mssql-jdbc-8.4.1.jre8.jar` in `opt` directory of your SPL project.
 ```
-tar -xzvf sqljdbc_8.2.0.0_enu.tar.gz
-cp mssql-jdbc-8.2.0.jre11.jar $HOME/workspace/JdbcMssql/opt/
+tar -xzvf sqljdbc_8.4.1.0_enu.tar.gz
+cp mssql-jdbc-8.4.1.jre8.jar $HOME/workspace/JdbcMssql/opt/
 ```
 ## 2 - Create a database in your MS SQL 
 Login in your MS SQL sever, start the `sqlcmd` tool and create a database.
@@ -30,7 +32,7 @@ For example in $HOEM/workspace/JdbcMssql
 ```
 $HOEM/workspace/JdbcMssql/application/JdbcMssql.spl
 $HOEM/workspace/JdbcMssql/Makefile
-$HOEM/workspace/JdbcMssql/opt/mssql-jdbc-8.2.0.jre11.jar
+$HOEM/workspace/JdbcMssql/opt/mssql-jdbc-8.4.1.jre8.jar
 ```
 ## 4- Create a Makefile
 ```
@@ -154,7 +156,7 @@ composite JdbcMssql
 {
 
     param
-        expression<rstring> $jdbcDriverLib : getSubmissionTimeValue("jdbcDriverLib", "opt/mssql-jdbc-8.2.0.jre8.jar") ;
+        expression<rstring> $jdbcDriverLib : getSubmissionTimeValue("jdbcDriverLib", "opt/mssql-jdbc-8.4.1.jre8.jar") ;
         expression<rstring> $jdbcClassName : getSubmissionTimeValue("jdbcClassName", "com.microsoft.sqlserver.jdbc.SQLServerDriver") ;
         expression<rstring> $jdbcUrl : getSubmissionTimeValue("jdbcUrl", "jdbc:sqlserver://mymssql.ibm.com:1433;databaseName=STREAMS;") ;
         expression<rstring> $jdbcUser : getSubmissionTimeValue("jdbcUser", "sa") ;
