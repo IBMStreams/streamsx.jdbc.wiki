@@ -7,7 +7,7 @@ and get the SQL code and SQL message in case of any error.
 
 http://www.oracle.com/technetwork/database/features/jdbc/jdbc-drivers-12c-download-1958347.html
 
-## 2 - Create a database user in your ORACLE database 
+## 2 - Create a database user in your ORACLE database
 login as oracle and start the sqlplus
 
   create a database user
